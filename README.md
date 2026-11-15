@@ -1,8 +1,8 @@
 # Personal website
 
-A static website with Home, Projects, and Pictures pages. The homepage
-introduction and Pictures description are written in Markdown and compiled into
-HTML before deployment.
+A static website with Home and Projects pages. The homepage introduction and
+the Pictures project description are written in Markdown and compiled into HTML
+before deployment.
 
 ## Editing content
 
@@ -20,13 +20,13 @@ HTML before deployment.
   not affect asynchronous image loading on Pictures.
 - **Project list:** Edit the links and summaries in `projects.html`.
 - **Project details:** Each project has its own HTML file in `projects/`,
-  starting with `projects/qbreader.html`. To add a project, create another
-  page there and link to it from `projects.html`. On project pages, shared
-  styles and navigation use `../` to reach the site root.
-- **Photography introduction:** Edit `content/pictures.md` (currently “I take
-  pictures with”). Run `npm run build` and refresh to preview your changes.
-  Vercel builds it automatically during deployment, just like the homepage
-  introduction. Use blank lines for paragraphs; links, bold, and italics work too.
+  including `projects/qbreader.html` and `projects/pictures.html`. To add a
+  project, create another page there and link to it from `projects.html`. On
+  project pages, shared styles and navigation use `../` to reach the site root.
+- **Pictures project description:** Edit `content/pictures.md`. Run
+  `npm run build` and refresh to preview your changes. Vercel builds it
+  automatically during deployment, just like the homepage introduction. Use
+  blank lines for paragraphs; links, bold, and italics work too.
 - **Photo list:** Edit `data/gallery-data.js`. Images are in `pictures/thumbs`
   and `pictures/full`. After adding thumbnails, run `npm run build` to update
   `data/gallery-dimensions.js`. These dimensions keep the gallery layout stable

@@ -12,6 +12,16 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/pictures.html",
+      "destination": "/projects/pictures.html",
+      "permanent": true
+    },
+    {
+      "source": "/pictures",
+      "destination": "/projects/pictures.html",
+      "permanent": true
     }
   ],
   "headers": [

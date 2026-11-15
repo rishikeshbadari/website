@@ -30,7 +30,7 @@ async function buildMarkdown(pageFile, sourceFile, label, indent) {
 }
 
 await buildMarkdown('index.html', 'content/intro.md', 'INTRODUCTION', '        ');
-await buildMarkdown('pictures.html', 'content/pictures.md', 'PICTURES DESCRIPTION', '            ');
+await buildMarkdown('projects/pictures.html', 'content/pictures.md', 'PICTURES DESCRIPTION', '            ');
 
 // Reserve gallery space before any thumbnail downloads finish.
 const thumbnailDir = new URL('../pictures/thumbs/', import.meta.url);

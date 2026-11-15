@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var nextBtn = lightbox.querySelector('.lightbox-next');
     var activeIndex = 0;
     var returnFocus = null;
+    var assetPrefix = grid.dataset.assetPrefix || '';
 
     photos.forEach(function(photo, index) {
         var tile = document.createElement('button');
@@ -30,7 +31,7 @@ document.addEventListener('DOMContentLoaded', function() {
             img.height = img.naturalHeight;
             sizeTile(tile, img);
         });
-        img.src = photo.thumb;
+        img.src = assetPrefix + photo.thumb;
 
         tile.appendChild(img);
         tile.addEventListener('click', function() {
@@ -109,7 +110,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!lightbox.classList.contains('is-open')) returnFocus = document.activeElement;
         activeIndex = index;
         var photo = photos[index];
-        lightboxImg.src = photo.src;
+        lightboxImg.src = assetPrefix + photo.src;
         lightboxImg.alt = 'Photograph ' + (index + 1) + ' of ' + photos.length;
         prevBtn.disabled = index === 0;
         nextBtn.disabled = index === photos.length - 1;
