@@ -30,11 +30,15 @@ before deployment.
 - **Photo list:** Edit `data/gallery-data.js`. Images are in `pictures/thumbs`
   and `pictures/full`. After adding thumbnails, run `npm run build` to update
   `data/gallery-dimensions.js`. These dimensions keep the gallery layout stable
-  while photos load asynchronously.
+  while photos load asynchronously. Before committing new full-size photos,
+  run `python3 scripts/optimize-full-photos.py` (needs Pillow). It resizes
+  them to at most 2560 px on the long edge and re-encodes them at JPEG quality
+  90, which is visually the same but several times smaller. Photos it has
+  already optimized are left alone.
 - **Appearance:** Edit `css/site.css`.
 
-The older `data/projects-data.js` and other legacy styles/scripts are no longer
-loaded by these pages.
+All pages share `css/site.css`. The old `/pictures.html` URL is redirected to
+`projects/pictures.html` by `vercel.json`.
 
 The retired essay drafts remain in `essays/` and `content/essays.md`.
 They are no longer built or linked, and `.vercelignore` excludes them from deployments.
