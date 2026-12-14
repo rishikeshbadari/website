@@ -1,5 +1,5 @@
 {
-  "name": "rishikesh-personal-website",
+  "name": "Rishi-personal-website",
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs"
