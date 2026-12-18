@@ -1,1 +1,1 @@
-I take pictures with a Canon EOS ELAN II, a 35mm film camera. 
+

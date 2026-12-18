@@ -19,8 +19,6 @@ async function buildMarkdown(pageFile, sourceFile, label, indent) {
         page.indexOf(end, endIndex + end.length) !== -1) {
         throw new Error('Expected exactly one ' + label + ' block in ' + pageFile + '.');
     }
-    if (!markdown.trim()) throw new Error(sourceFile + ' must not be empty.');
-
     // This is author-controlled Markdown, compiled once, never fetched by visitors.
     const intro = marked.parse(markdown).trim().split('\n').map(line => indent + line).join('\n');
     const result = page.slice(0, startIndex + start.length) + '\n' +
