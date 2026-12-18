@@ -28,9 +28,9 @@
             <p>Built with React Native and Expo. The original QBReader was created by Geoffrey Wu.</p>
             <p><a href="https://apps.apple.com/us/app/qbreader/id6756243102">Download on the App Store ↗</a></p>
             <div class="app-screenshots" aria-label="QBReader screenshots">
-                <a href="QuizBowl/2.PNG"><img src="QuizBowl/2.PNG" alt="QuizBowl answer result" loading="lazy"></a>
-                <a href="QuizBowl/3.PNG"><img src="QuizBowl/3.PNG" alt="QuizBowl settings" loading="lazy"></a>
-                <a href="QuizBowl/4.PNG"><img src="QuizBowl/4.PNG" alt="QuizBowl multiplayer" loading="lazy"></a>
+                <button class="screenshot-tile" type="button" aria-label="Open QuizBowl answer result"><img src="QuizBowl/2.PNG" alt="QuizBowl answer result" loading="lazy"></button>
+                <button class="screenshot-tile" type="button" aria-label="Open QuizBowl settings"><img src="QuizBowl/3.PNG" alt="QuizBowl settings" loading="lazy"></button>
+                <button class="screenshot-tile" type="button" aria-label="Open QuizBowl multiplayer"><img src="QuizBowl/4.PNG" alt="QuizBowl multiplayer" loading="lazy"></button>
             </div>
         </article>
     </main>
@@ -39,5 +39,12 @@
         <a href="https://www.linkedin.com/in/rbadari/">LinkedIn</a>
         <a href="https://github.com/Rishibadari">GitHub</a>
     </footer>
+    <div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" aria-hidden="true">
+        <button class="lightbox-close" type="button" aria-label="Close">×</button>
+        <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous screenshot">‹</button>
+        <figure class="lightbox-figure"><img class="lightbox-img" id="lightboxImg" alt=""></figure>
+        <button class="lightbox-nav lightbox-next" type="button" aria-label="Next screenshot">›</button>
+    </div>
+    <script defer src="../js/screenshot-lightbox.js"></script>
 </body>
 </html>

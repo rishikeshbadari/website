@@ -33,6 +33,7 @@ nav a[aria-current="page"], nav a[aria-current="location"] { color: #30312e; tex
 .project { margin-top: 32px; }
 .app-screenshots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; align-items: start; }
 .app-screenshots img { display: block; width: 100%; height: auto; border: 1px solid #deded6; border-radius: 8px; }
+.screenshot-tile { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .skip-link { position: absolute; top: 8px; left: 16px; transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
 .gallery-description { margin-bottom: 32px; }
