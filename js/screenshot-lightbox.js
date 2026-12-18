@@ -4,6 +4,13 @@ document.addEventListener('DOMContentLoaded', function() {
     var image = document.getElementById('lightboxImg');
     if (!tiles.length || !lightbox || !image) return;
 
+    tiles.forEach(function(tile) {
+        var thumbnail = tile.querySelector('img');
+        if (thumbnail && thumbnail.dataset.imagePath && window.galleryImageUrl) {
+            thumbnail.src = window.galleryImageUrl(thumbnail.dataset.imagePath);
+        }
+    });
+
     var close = lightbox.querySelector('.lightbox-close');
     var previous = lightbox.querySelector('.lightbox-prev');
     var next = lightbox.querySelector('.lightbox-next');

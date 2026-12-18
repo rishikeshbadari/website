@@ -10,6 +10,9 @@
     }
 
     var photo = galleryData[Math.floor(Math.random() * galleryData.length)];
+    if (typeof window.preloadGalleryImages === 'function') {
+        window.preloadGalleryImages('', galleryData);
+    }
     var preview = photo.thumb || photo.hero || photo.src;
     var originalStarted = false;
 
@@ -21,7 +24,7 @@
         original.fetchPriority = 'low';
         original.addEventListener('load', function() {
             function replacePreview() {
-                image.src = photo.src;
+                image.src = window.galleryImageUrl ? window.galleryImageUrl(photo.src) : photo.src;
                 figure.hidden = false;
                 revealPage();
             }
@@ -34,7 +37,7 @@
             }
         }, { once: true });
         // A failed original leaves the successfully loaded preview in place.
-        original.src = photo.src;
+        original.src = window.galleryImageUrl ? window.galleryImageUrl(photo.src) : photo.src;
     }
 
     function showPhoto() {
@@ -57,5 +60,5 @@
         loadOriginal();
     }, { once: true });
     // Reveal quickly using the same photo's thumbnail, then upgrade in place.
-    image.src = preview;
+    image.src = window.galleryImageUrl ? window.galleryImageUrl(preview) : preview;
 })();
