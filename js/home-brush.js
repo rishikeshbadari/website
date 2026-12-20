@@ -24,6 +24,15 @@ export function setupBrush(canvas, photo) {
     let grain, previous, held, frame, wake;
     let left = width, right = 0, top = height, bottom = 0;
 
+    // Give panning back to the browser after pinch zoom or if content grows
+    // beyond the viewport (for example, with larger accessibility text).
+    const root = document.documentElement;
+    function updateViewport() {
+        end();
+        const fits = document.body.offsetHeight <= root.clientHeight;
+        root.classList.toggle('home-fits', fits && !(window.visualViewport?.scale > 1));
+    }
+
     // Layer broad irregularities and fine paper grain. Keep them stationary
     // so the edge follows the same fibers on every pass.
     function paperTexture() {
@@ -122,6 +131,7 @@ export function setupBrush(canvas, photo) {
     }
 
     function brush(event) {
+        if (event.pointerType === 'touch' && !root.classList.contains('home-fits')) return;
         if (!event.isPrimary || !photo.complete || !photo.naturalWidth) return;
         const box = canvas.getBoundingClientRect();
         const x = (event.clientX - box.left) * width / box.width;
@@ -160,5 +170,8 @@ export function setupBrush(canvas, photo) {
     document.documentElement.addEventListener('pointerleave', end);
     reduced.addEventListener('change', () => { if (grain) schedule(); });
     window.addEventListener('blur', end);
-    window.addEventListener('resize', end);
+    window.addEventListener('resize', updateViewport);
+    window.visualViewport?.addEventListener('resize', updateViewport);
+    if (window.ResizeObserver) new ResizeObserver(updateViewport).observe(document.body);
+    updateViewport();
 }

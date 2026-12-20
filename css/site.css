@@ -33,7 +33,13 @@ nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; f
 nav a { text-decoration: none; }
 nav a:hover { text-decoration: underline; }
 nav a[aria-current="page"], nav a[aria-current="location"] { color: #30312e; text-decoration: underline; }
-.home-page { isolation: isolate; text-align: center; touch-action: pan-y pinch-zoom; }
+.home-page { isolation: isolate; text-align: center; }
+/* Reserve one-finger swipes for the brush while Home fits on one screen. */
+html.home-fits {
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: pinch-zoom;
+}
 .home-art {
     position: fixed;
     inset: 0 0 66px;

@@ -13,7 +13,9 @@ before deployment.
   automatically during deployment. Do not edit the generated introduction in
   `index.html`.
 - **Homepage sketch:** Home draws the Golden Gate Bridge (`000075710027`) over 5.3 seconds.
-  Move the pointer, tap, or swipe horizontally to brush the photo into view.
+  Move the pointer, tap, or swipe in any direction to brush the photo into view.
+  Home reserves one-finger gestures for drawing while it fits on screen.
+  Pinch zoom and taller content restore normal panning.
   Each stroke holds for two seconds and fades over seven. Reduced motion
   skips the opening animation and uses a brief, static reveal.
   Only Home loads the drawing and interactive photo reveal.
