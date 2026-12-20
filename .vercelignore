@@ -1,3 +1,5 @@
 # Keep retired essay drafts out of deployments.
 essays/
 content/essays.md
+data/sketches/generated/
+test/

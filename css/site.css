@@ -9,8 +9,16 @@
 
 * { box-sizing: border-box; }
 html { scrollbar-gutter: stable both-edges; }
-body { max-width: 1000px; margin: 0 auto; padding: 56px 28px 32px; }
-html.home-loading body { visibility: hidden; }
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 56px 28px 32px;
+}
+body > main { flex: 1 0 auto; }
 a { color: #295e89; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { color: #153b59; }
 a:focus-visible, button:focus-visible { outline: 2px solid #295e89; outline-offset: 5px; }
@@ -25,9 +33,56 @@ nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; f
 nav a { text-decoration: none; }
 nav a:hover { text-decoration: underline; }
 nav a[aria-current="page"], nav a[aria-current="location"] { color: #30312e; text-decoration: underline; }
-.home-section { margin-top: 38px; }
-.home-photo { margin: 32px 0 0; }
-.home-photo img { display: block; width: auto; height: 400px; max-width: 100%; margin: 0 auto; object-fit: contain; }
+.home-page { isolation: isolate; text-align: center; touch-action: pan-y pinch-zoom; }
+.home-art {
+    position: fixed;
+    inset: 0 0 66px;
+    container-type: size;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    mask-image: linear-gradient(#000 80%, transparent);
+}
+/* Both canvases share one crop, including the coordinates used by the brush. */
+.home-art canvas {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max(100%, 100cqh * var(--art-ratio, 1));
+    height: auto;
+}
+.home-sketch { opacity: .58; }
+.home-page nav {
+    position: relative;
+    isolation: isolate;
+}
+.home-page nav::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    z-index: -1;
+    pointer-events: none;
+    background: #faf9f6de;
+    filter: blur(9px);
+}
+@media (max-aspect-ratio: 4/5) {
+    .home-page .home-art {
+        top: auto;
+        height: min(100dvh - 138px, 144vw);
+        mask-image: linear-gradient(transparent, #000 11%, #000 80%, transparent);
+    }
+    .home-page .home-art canvas {
+        left: 32%;
+        transform: translateX(-32%);
+    }
+}
+@media (min-aspect-ratio: 2/1) {
+    .home-art canvas {
+        top: 42%;
+        transform: translate(-50%, -42%);
+    }
+}
 .site-footer { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 64px; padding-top: 20px; border-top: 1px solid #deded6; font-size: 13px; }
 .site-footer a { color: #666760; }
 .project { margin-top: 32px; }
@@ -50,7 +105,7 @@ nav a[aria-current="page"], nav a[aria-current="location"] { color: #30312e; tex
 .lightbox-nav { top: 50%; transform: translateY(-50%); }
 .lightbox-prev { left: 12px; }
 .lightbox-next { right: 12px; }
-.lightbox-nav.is-disabled { opacity: .3; pointer-events: none; }
+.lightbox-nav:disabled { opacity: .3; pointer-events: none; }
 body.lightbox-open { overflow: hidden; }
 @media (max-width: 600px) {
     body { padding: 28px 22px; }

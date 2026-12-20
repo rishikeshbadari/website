@@ -6,18 +6,28 @@ before deployment.
 
 ## Editing content
 
-- **Homepage introduction:** Edit `content/intro.md`. Use `#` for the greeting
+- **Homepage introduction:** Leave `content/intro.md` empty for the drawing-only
+  homepage. To add text, use `#` for the greeting
   and a blank line between paragraphs. Markdown links, bold, and italics work
   too. Run `npm run build` to update your local preview. Vercel runs this build
   automatically during deployment. Do not edit the generated introduction in
   `index.html`.
-- **Homepage photo:** `js/home-photo.js` randomly chooses one photo from
-  `data/gallery-data.js` on each page load. It first displays a small preview,
-  then replaces it with the full-quality original in the background, without
-  cropping or a slideshow. The homepage reveals its content once the preview
-  has loaded and decoded, rather than waiting for the large original.
-  A failed request or a 15-second timeout reveals the page anyway. This does
-  not affect asynchronous image loading on Pictures.
+- **Homepage sketch:** Home draws the Golden Gate Bridge (`000075710027`) over 5.3 seconds.
+  Move the pointer, tap, or swipe horizontally to brush the photo into view.
+  Each stroke holds for two seconds and fades over seven. Reduced motion
+  skips the opening animation and uses a brief, static reveal.
+  Only Home loads the drawing and interactive photo reveal.
+- **Adding drawings:** Run `npm run sketches` to generate brush strokes for
+  the JPEGs in `pictures/thumbs/`. It caches drafts in `data/sketches/generated/`
+  and never overwrites drawings in `data/sketches/`. Use a new filename
+  when replacing a published photo. To use a draft, copy its JSON up one
+  directory, add a matching JPEG in `pictures/hero/`, and update the
+  `homeDrawing` link, image source, and accessible description in `index.html`.
+  Check that the photo and drawing have the same crop. The two older
+  800 × 590 illustrations were composed from square originals and would
+  need matching crops before use with the brush.
+  A drawing can include a six-number canvas `transform` for fine alignment
+  at twice the thumbnail resolution. Commit the selected JSON with the photo.
 - **Project list:** Edit the links and summaries in `projects.html`.
 - **Project details:** Each project has its own HTML file in `projects/`,
   including `projects/qbreader.html` and `projects/pictures.html`. To add a
@@ -45,12 +55,15 @@ They are no longer built or linked, and `.vercelignore` excludes them from deplo
 
 ## Local Development
 
-Use Node.js 20 or newer. Install the build dependency once, then build and serve:
+Use Node.js 20 or newer. Install dependencies, build, test and serve locally.
 
 ```bash
-npm install
+npm ci
 npm run build
+npm test
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000`.
+Then open `http://localhost:8000`. Rebuild after editing scripts, styles,
+or artwork so the versioned asset URLs in the HTML stay current. Commit
+the rebuilt pages and gallery dimensions with your changes.
