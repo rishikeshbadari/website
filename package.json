@@ -1,18 +1,14 @@
 {
   "name": "Rishi-personal-website",
   "private": true,
-  "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "sketches": "node scripts/build.mjs --sketches",
-    "test": "node --test"
+    "build": "node scripts/build.mjs"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
     "image-size": "2.0.4",
-    "jpeg-js": "0.4.4",
     "marked": "18.1.0"
   }
 }

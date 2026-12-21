@@ -10,10 +10,18 @@
     <meta property="og:description" content="Rishi Badari — software engineer in Palo Alto, California. Projects and photography.">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#faf9f6">
-    <link rel="stylesheet" href="css/site.css?v=e12fede103e3">
-    <link id="homeDrawing" rel="preload" as="fetch" crossorigin href="data/sketches/000075710027.json?v=a6966f8ef29f">
+    <script>
+        document.documentElement.classList.add('home-loading');
+        window.revealHome = function() {
+            clearTimeout(window.homeLoadingTimeout);
+            document.documentElement.classList.remove('home-loading');
+        };
+        // Still show the site if a script or image request stalls.
+        window.homeLoadingTimeout = setTimeout(window.revealHome, 15000);
+    </script>
+    <link rel="stylesheet" href="css/site.css">
 </head>
-<body class="home-page">
+<body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
         <nav aria-label="Main navigation">
@@ -22,19 +30,22 @@
         </nav>
     </header>
     <main id="main">
-        <div class="home-art" role="img" aria-label="Ink drawing of the Golden Gate Bridge. Move the pointer or swipe across it to reveal the photograph.">
-            <canvas class="home-sketch" id="homeSketch"></canvas>
-            <canvas id="homeReveal"></canvas>
-            <img hidden src="pictures/hero/000075710027.jpg" alt="" decoding="async" fetchpriority="low">
-        </div>
         <!-- INTRODUCTION: generated from content/intro.md; run npm run build. -->
+        <h4>Welcome to my website!</h4>
+        <p>I&#39;m Rishi. This is where I&#39;ll store some projects and thoughts of mine.</p>
         <!-- END INTRODUCTION -->
+        <figure class="home-photo" id="homePhoto" hidden>
+            <img id="homePhotoImage" alt="A photograph from my Pictures gallery" loading="eager" fetchpriority="high" decoding="async">
+        </figure>
     </main>
     <footer class="site-footer">
         <a href="mailto:badari.Rishi@gmail.com">Email</a>
         <a href="https://www.linkedin.com/in/rbadari/">LinkedIn</a>
         <a href="https://github.com/Rishibadari">GitHub</a>
     </footer>
-    <script type="module" src="js/home-sketch.js?v=18f06f2336b5"></script>
+    <script defer src="data/gallery-data.js"></script>
+    <script defer src="js/gallery-cache.js"></script>
+    <script defer src="js/qbreader-preload.js"></script>
+    <script defer src="js/home-photo.js"></script>
 </body>
 </html>
