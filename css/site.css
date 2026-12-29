@@ -9,7 +9,17 @@
 
 * { box-sizing: border-box; }
 html { scrollbar-gutter: stable both-edges; }
-body { max-width: 1000px; margin: 0 auto; padding: 56px 28px 32px; }
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 56px 28px 0;
+}
+main { flex-grow: 1; }
+main > :first-child { margin-top: 0; }
 html.home-loading body { visibility: hidden; }
 a { color: #295e89; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { color: #153b59; }
@@ -28,7 +38,15 @@ nav a[aria-current="page"], nav a[aria-current="location"] { color: #30312e; tex
 .home-section { margin-top: 38px; }
 .home-photo { margin: 32px 0 0; }
 .home-photo img { display: block; width: auto; height: 400px; max-width: 100%; margin: 0 auto; object-fit: contain; }
-.site-footer { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 64px; padding-top: 20px; border-top: 1px solid #deded6; font-size: 13px; }
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 64px;
+    padding: 20px 0 32px;
+    border-top: 1px solid #deded6;
+    font-size: 13px;
+}
 .site-footer a { color: #666760; }
 .project { margin-top: 32px; }
 .app-screenshots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; align-items: start; }
@@ -53,10 +71,10 @@ nav a[aria-current="page"], nav a[aria-current="location"] { color: #30312e; tex
 .lightbox-nav.is-disabled { opacity: .3; pointer-events: none; }
 body.lightbox-open { overflow: hidden; }
 @media (max-width: 600px) {
-    body { padding: 28px 22px; }
+    body { padding: 28px 22px 0; }
     .site-header { margin-bottom: 44px; }
     h1 { font-size: 30px; }
-    .site-footer { margin-top: 48px; }
+    .site-footer { margin-top: 48px; padding-bottom: 28px; }
     .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .app-screenshots { gap: 10px; }
     .lightbox-img { max-width: 96vw; max-height: 80dvh; }
