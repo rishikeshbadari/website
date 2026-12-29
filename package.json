@@ -5,10 +5,11 @@
     "build": "node scripts/build.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=20.3.0"
   },
   "devDependencies": {
-    "image-size": "2.0.4",
-    "marked": "18.1.0"
+    "esbuild": "^0.28.2",
+    "marked": "18.1.0",
+    "sharp": "^0.34.5"
   }
 }

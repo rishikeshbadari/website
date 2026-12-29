@@ -19,8 +19,9 @@ body {
     padding: 56px 28px 0;
 }
 main { flex-grow: 1; }
+/* Navigation moves focus here so the next Tab enters the page content. */
+main[tabindex="-1"]:focus { outline: none; }
 main > :first-child { margin-top: 0; }
-html.home-loading body { visibility: hidden; }
 a { color: #295e89; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { color: #153b59; }
 a:focus-visible, button:focus-visible { outline: 2px solid #295e89; outline-offset: 5px; }
@@ -35,9 +36,9 @@ nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; f
 nav a { text-decoration: none; }
 nav a:hover { text-decoration: underline; }
 nav a[aria-current="page"], nav a[aria-current="location"] { color: #30312e; text-decoration: underline; }
-.home-section { margin-top: 38px; }
 .home-photo { margin: 32px 0 0; }
-.home-photo img { display: block; width: auto; height: 400px; max-width: 100%; margin: 0 auto; object-fit: contain; }
+.home-photo img { display: block; width: 100%; height: 400px; max-width: 100%; margin: 0 auto; object-fit: contain; }
+.home-photo img:not([src]) { visibility: hidden; }
 .site-footer {
     display: flex;
     flex-wrap: wrap;

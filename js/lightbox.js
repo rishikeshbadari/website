@@ -1,21 +1,13 @@
-document.addEventListener('DOMContentLoaded', function() {
-    var tiles = Array.from(document.querySelectorAll('.screenshot-tile'));
-    var lightbox = document.getElementById('photoLightbox');
-    var image = document.getElementById('lightboxImg');
+export function initLightbox(tiles) {
+    const lightbox = document.getElementById('photoLightbox');
+    const image = document.getElementById('lightboxImg');
     if (!tiles.length || !lightbox || !image) return;
 
-    tiles.forEach(function(tile) {
-        var thumbnail = tile.querySelector('img');
-        if (thumbnail && thumbnail.dataset.imagePath && window.galleryImageUrl) {
-            thumbnail.src = window.galleryImageUrl(thumbnail.dataset.imagePath);
-        }
-    });
-
-    var close = lightbox.querySelector('.lightbox-close');
-    var previous = lightbox.querySelector('.lightbox-prev');
-    var next = lightbox.querySelector('.lightbox-next');
-    var activeIndex = 0;
-    var returnFocus = null;
+    const close = lightbox.querySelector('.lightbox-close');
+    const previous = lightbox.querySelector('.lightbox-prev');
+    const next = lightbox.querySelector('.lightbox-next');
+    let activeIndex = 0;
+    let returnFocus = null;
 
     tiles.forEach(function(tile, index) {
         tile.addEventListener('click', function() { open(index); });
@@ -30,15 +22,15 @@ document.addEventListener('DOMContentLoaded', function() {
     lightbox.addEventListener('click', function(event) {
         if (event.target === lightbox) closeLightbox();
     });
-    document.addEventListener('keydown', function(event) {
+    lightbox.addEventListener('keydown', function(event) {
         if (!lightbox.classList.contains('is-open')) return;
         if (event.key === 'Escape') closeLightbox();
         if (event.key === 'ArrowLeft' && activeIndex > 0) open(activeIndex - 1);
         if (event.key === 'ArrowRight' && activeIndex < tiles.length - 1) open(activeIndex + 1);
         if (event.key === 'Tab') {
-            var controls = [close, previous, next].filter(function(button) { return !button.disabled; });
-            var current = controls.indexOf(document.activeElement);
-            var target = (current + (event.shiftKey ? -1 : 1) + controls.length) % controls.length;
+            const controls = [close, previous, next].filter(function(button) { return !button.disabled; });
+            const current = controls.indexOf(document.activeElement);
+            const target = (current + (event.shiftKey ? -1 : 1) + controls.length) % controls.length;
             event.preventDefault();
             controls[target].focus();
         }
@@ -47,9 +39,9 @@ document.addEventListener('DOMContentLoaded', function() {
     function open(index) {
         if (!lightbox.classList.contains('is-open')) returnFocus = document.activeElement;
         activeIndex = index;
-        var thumbnail = tiles[index].querySelector('img');
-        image.src = thumbnail.currentSrc || thumbnail.src;
-        image.alt = thumbnail.alt;
+        const thumbnail = tiles[index].querySelector('img');
+        image.src = tiles[index].dataset.full || thumbnail.src;
+        image.alt = thumbnail.alt || 'Photograph ' + (index + 1) + ' of ' + tiles.length;
         previous.disabled = index === 0;
         next.disabled = index === tiles.length - 1;
         previous.classList.toggle('is-disabled', previous.disabled);
@@ -67,4 +59,4 @@ document.addEventListener('DOMContentLoaded', function() {
         image.removeAttribute('src');
         if (returnFocus) returnFocus.focus();
     }
-});
+}

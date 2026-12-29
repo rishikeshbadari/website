@@ -1,4 +1,4 @@
-var galleryData = [
+export default [
     "000032820001.jpg", "000032820002.jpg", "000032820003.jpg", "000032820005.jpg",
     "000032820007.jpg", "000032820009.jpg", "000032820010.jpg", "000032820020.jpg",
     "000032820033.jpg", "000032820034.jpg", "000032820036.jpg", "000035300002.jpg",
@@ -21,10 +21,4 @@ var galleryData = [
     "000031290018.jpg", "000031290021.jpg", "000031290025.jpg",
     "000031290035.jpg", "000031300001.jpg", "000031300002.jpg", "000031300024.jpg",
     "000031300030.jpg"
-].map(function(filename) {
-    return {
-        src: "pictures/full/" + filename,
-        thumb: "pictures/thumbs/" + filename,
-        hero: "pictures/hero/" + filename
-    };
-});
+];

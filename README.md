@@ -6,36 +6,47 @@ before deployment.
 
 ## Editing content
 
-- **Homepage introduction:** Edit `content/intro.md`. Use `#` for the greeting
+- **Homepage introduction:** Edit `content/intro.md`. Use `####` for the greeting
   and a blank line between paragraphs. Markdown links, bold, and italics work
   too. Run `npm run build` to update your local preview. Vercel runs this build
   automatically during deployment. Do not edit the generated introduction in
   `index.html`.
-- **Homepage photo:** `js/home-photo.js` randomly chooses one photo from
-  `data/gallery-data.js` on each page load. It first displays a small preview,
-  then replaces it with the full-quality original in the background, without
-  cropping or a slideshow. The homepage reveals its content once the preview
-  has loaded and decoded, rather than waiting for the large original.
-  A failed request or a 15-second timeout reveals the page anyway. This does
-  not affect asynchronous image loading on Pictures.
+- **Homepage photo:** Home shows a random photo on each visit. The browser
+  selects one preview for the display size and pixel density. The introduction
+  and navigation are visible while the photo loads. After the first photo
+  appears, Home requests gallery previews in display order, two at a time
+  at low priority. This is skipped when the browser signals Data Saver.
+  The gallery uses the same responsive URLs so it can reuse cached previews.
 - **Project list:** Edit the links and summaries in `projects.html`.
 - **Project details:** Each project has its own HTML file in `projects/`,
   including `projects/qbreader.html` and `projects/pictures.html`. To add a
   project, create another page there and link to it from `projects.html`. On
-  project pages, shared styles and navigation use `../` to reach the site root.
+  project pages, use root-relative URLs for shared styles and links.
 - **Pictures project description:** Edit `content/pictures.md`. Run
   `npm run build` and refresh to preview your changes. Vercel builds it
   automatically during deployment, just like the homepage introduction. Use
   blank lines for paragraphs; links, bold, and italics work too.
-- **Photo list:** Edit `data/gallery-data.js`. Images are in `pictures/thumbs`
-  and `pictures/full`. After adding thumbnails, run `npm run build` to update
-  `data/gallery-dimensions.js`. These dimensions keep the gallery layout stable
-  while photos load asynchronously. Before committing new full-size photos,
-  run `python3 scripts/optimize-full-photos.py` (needs Pillow). It resizes
-  them to at most 2560 px on the long edge and re-encodes them at JPEG quality
-  90, which is visually the same but several times smaller. Photos it has
-  already optimized are left alone.
+- **Gallery loading:** Pictures requests the previews currently on screen
+  first. Once those finish, it loads the rest in display order, two at a
+  time. Scrolling brings newly visible photos to the front of the queue.
+  Data Saver limits requests to photos that come into view.
+- **Photo list:** Put JPEGs in `pictures/full/`, append their filenames to
+  `data/photo-list.mjs`, then run `npm run build`. Pictures shows the newest
+  entries first. Full JPEGs load when a visitor opens the viewer. The build
+  creates WebP previews at up to 360, 720, and 1280 pixels wide, and records
+  image dimensions and URLs in `data/photos.js`. Replacing a JPEG changes
+  its cache key. The older `pictures/thumbs` and `pictures/hero` folders
+  are no longer needed for builds or deployment.
+- **QBReader screenshots:** The build converts the three PNGs in
+  `projects/QuizBowl/` to lossless WebP. Keep the HTML width and height in
+  sync with any replacements to reserve space while they load.
 - **Appearance:** Edit `css/site.css`.
+
+Run `npm run build` after editing HTML, CSS, JavaScript, Markdown, or photos.
+The build bundles the four pages and photo metadata into `data/site.js`.
+Direct links serve static HTML. Ordinary internal clicks reuse the loaded
+pages and update browser history. Add new pages to the list in
+`scripts/build.mjs` to enable this behavior for them.
 
 All pages share `css/site.css`. The old `/pictures.html` URL is redirected to
 `projects/pictures.html` by `vercel.json`.
@@ -45,10 +56,12 @@ They are no longer built or linked, and `.vercelignore` excludes them from deplo
 
 ## Local Development
 
-Use Node.js 20 or newer. Install the build dependency once, then build and serve:
+Use Node.js 20.3 or newer. Build before serving a fresh checkout. Generated
+previews, screenshot copies and the photo manifest are ignored by Git.
+Vercel runs the same build on deployment.
 
 ```bash
-npm install
+npm ci
 npm run build
 python3 -m http.server 8000
 ```
